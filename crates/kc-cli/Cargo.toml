@@ -1,0 +1,23 @@
+[package]
+name = "kc-cli"
+version.workspace = true
+edition.workspace = true
+license.workspace = true
+authors.workspace = true
+repository.workspace = true
+description.workspace = true
+
+[[bin]]
+name = "kinda-clean"
+path = "src/main.rs"
+
+[dependencies]
+anyhow.workspace = true
+clap.workspace = true
+dirs.workspace = true
+kc-core = { path = "../kc-core" }
+kc-offload = { path = "../kc-offload" }
+kc-smartcare = { path = "../kc-smartcare" }
+kc-space = { path = "../kc-space" }
+serde.workspace = true
+serde_json.workspace = true

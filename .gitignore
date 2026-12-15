@@ -1,0 +1,25 @@
+# Rust
+/target
+/apps/desktop/src-tauri/target
+/apps/desktop/src-tauri/gen/schemas/
+**/*.rs.bk
+
+# Node / Frontend
+node_modules/
+apps/desktop/dist/
+apps/desktop/.vite/
+*.tsbuildinfo
+
+# OS / Editor
+.DS_Store
+.AppleDouble
+.LSOverride
+*.swp
+*.swo
+.vscode/
+.idea/
+
+# Local runtime state
+*.log
+.env
+.env.local

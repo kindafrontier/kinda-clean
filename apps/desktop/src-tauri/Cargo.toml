@@ -1,0 +1,27 @@
+[package]
+name = "kinda-clean-desktop"
+version = "0.2.2"
+edition = "2024"
+license = "Apache-2.0"
+
+[build-dependencies]
+tauri-build = { version = "2", features = [] }
+
+[dependencies]
+chrono = "0.4"
+anyhow = "1.0"
+dirs = "6.0"
+kc-core = { path = "../../../crates/kc-core" }
+kc-offload = { path = "../../../crates/kc-offload" }
+kc-smartcare = { path = "../../../crates/kc-smartcare" }
+kc-space = { path = "../../../crates/kc-space" }
+serde = { version = "1.0", features = ["derive"] }
+serde_json = "1.0"
+tauri = { version = "2", features = [] }
+tauri-plugin-single-instance = "2.5.5"
+
+[target.'cfg(target_os = "macos")'.dependencies]
+objc2-app-kit = { version = "0.3", default-features = false, features = ["NSImage", "NSBitmapImageRep", "NSGraphicsContext", "NSImageRep", "objc2-core-graphics", "NSRunningApplication", "NSWorkspace", "NSOpenPanel", "NSPanel", "NSResponder", "NSSavePanel", "NSWindow", "libc"] }
+objc2 = { version = "0.6", default-features = false, features = ["std"] }
+objc2-foundation = { version = "0.3", default-features = false, features = ["NSData", "NSDictionary", "NSGeometry"] }
+base64 = "0.23"

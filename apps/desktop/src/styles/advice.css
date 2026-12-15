@@ -1,0 +1,304 @@
+.shell:has(.advice-window:not([hidden]))::before {
+  opacity: 1;
+  filter: none;
+  transform: none;
+  background: linear-gradient(90deg, #070e22bc, #0b122882 37%, transparent 70%);
+}
+[data-theme="field"] .shell:has(.advice-window:not([hidden]))::before {
+  background: linear-gradient(90deg, #fff6e7bd, #fff5e4a1 41%, transparent 73%);
+}
+.shell:has(.advice-window:not([hidden])) .topbar {
+  padding-bottom: 16px;
+}
+.advice {
+  min-height: 0;
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  width: min(54vw, 660px);
+  max-width: 100%;
+  padding-bottom: clamp(20px, 5vh, 80px);
+}
+.advice > header {
+  padding: clamp(8px, 1.7vh, 24px) 0;
+  min-height: 64px;
+}
+.advice-body {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  padding-block: 10px;
+  scrollbar-gutter: auto;
+  margin-right: 0;
+  margin-bottom: clamp(6px, 2.7vh, 32px);
+}
+.local-notes,
+.project-choice {
+  margin-block: auto;
+  padding: 12px 0 clamp(10px, 4vh, 45px);
+}
+.advice h1 {
+  font: 430 clamp(37px, min(5.3vw, 8.6vh), 68px)/1.12 var(--body);
+  letter-spacing: -0.051em;
+  text-wrap: balance;
+}
+.advice h1 em {
+  font: italic 500 1.11em/1 var(--display);
+  letter-spacing: -0.035em;
+}
+.advice p,
+.advice-text {
+  font-size: clamp(16px, min(1.7vw, 2.8vh), 20px);
+  line-height: 1.54;
+  text-wrap: pretty;
+  color: var(--ink);
+  max-width: 49ch;
+  margin-top: clamp(15px, 2.8vh, 24px);
+  letter-spacing: -0.007em;
+  overflow-wrap: anywhere;
+  user-select: text;
+  -webkit-user-select: text;
+}
+.local-notes > [role="status"],
+.exchange,
+.message-preview,
+.project-choice {
+  animation: materialise 0.31s var(--ease);
+}
+.other-topics {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 4px 8px;
+  margin: clamp(13px, 2.8vh, 26px) 0 0 -9px;
+}
+.other-topics button,
+.compose-tools button,
+.choose-agent {
+  min-height: 35px;
+  gap: 6px;
+  font-weight: 520;
+  font-size: 14px;
+  padding: 7px 9px;
+  border-radius: 9px;
+  color: var(--sub);
+}
+.other-topics button svg {
+  transition: transform 0.2s var(--ease);
+}
+@media (prefers-reduced-motion: no-preference) {
+  .other-topics button:hover svg {
+    transform: translate(1px, -1px);
+  }
+}
+.composer-wrap {
+  --tone: #131b30b8;
+  flex-shrink: 0;
+  animation: materialise 0.26s var(--ease);
+}
+[data-theme="field"] .composer-wrap {
+  --tone: #fffaf0cf;
+}
+.composer {
+  background: var(--tone);
+  border: 1px solid var(--line);
+  border-radius: 22px;
+  padding: 15px 10px 10px;
+  -webkit-backdrop-filter: blur(23px);
+  backdrop-filter: blur(23px);
+  transition: border-color 0.24s;
+}
+.composer:focus-within {
+  border-color: color-mix(in srgb, var(--ink) 42%, transparent);
+}
+.composer textarea {
+  display: block;
+  padding: 0 8px;
+  width: 100%;
+  min-height: 29px;
+  max-height: min(92px, 15vh);
+  color: var(--ink);
+  font: inherit;
+  font-size: 16px;
+  line-height: 23px;
+  background: none;
+  resize: none;
+  border: 0;
+  box-shadow: none;
+  outline: none;
+  user-select: text;
+  -webkit-user-select: text;
+}
+.composer textarea::placeholder {
+  color: var(--sub);
+  opacity: 0.89;
+}
+.compose-tools {
+  display: flex;
+  align-items: center;
+  gap: 2px;
+  margin-top: 6px;
+}
+.choose-agent {
+  display: inline-flex;
+  align-items: center;
+  color: var(--ink);
+  position: relative;
+}
+.choose-agent:hover {
+  background: var(--hover);
+}
+.choose-agent:focus-within {
+  outline: 2px solid var(--focus);
+}
+.choose-agent select {
+  position: absolute;
+  inset: 0;
+  opacity: 0;
+  width: 100%;
+  cursor: pointer;
+}
+.compose-tools button,
+.choose-agent {
+  font-size: 13px;
+  min-width: 0;
+}
+.compose-tools .project-link {
+  max-width: 35%;
+}
+.project-link span {
+  overflow: hidden;
+  white-space: nowrap;
+  text-overflow: ellipsis;
+}
+.compose-tools button:is(.send-button, .copy-button) {
+  font-weight: 590;
+  color: var(--care-type);
+  background: var(--care-paper);
+  border-radius: 999px;
+  padding: 6px 15px;
+}
+.compose-tools button.send-button {
+  width: 36px;
+  height: 36px;
+  padding: 0;
+}
+.compose-tools .send-button:disabled {
+  opacity: 1;
+  color: var(--sub);
+  background: var(--selected);
+}
+.composer-wrap .share-hint {
+  font-size: 12px;
+  color: var(--sub);
+  max-width: 100%;
+  margin: 10px 0 0 3px;
+  line-height: 1.42;
+}
+.advice [role="alert"] {
+  background: var(--veil);
+  font-size: 14px;
+  padding: 6px 9px 6px 18px;
+  overflow-wrap: anywhere;
+  max-height: 12vh;
+  overflow: auto;
+  margin-bottom: 10px;
+}
+.project-choice .line {
+  margin: 24px 0;
+  flex-wrap: wrap;
+}
+.project-choice input {
+  min-width: 150px;
+  flex: 1;
+  min-height: 40px;
+}
+.message-preview h1,
+.project-choice h1 {
+  font-size: clamp(32px, 3.7vw, 56px);
+}
+.message-preview p,
+.project-choice p {
+  font-size: 16px;
+}
+.message-preview pre {
+  font: 14px/1.6 var(--body);
+  white-space: pre-wrap;
+  word-break: break-word;
+  user-select: text;
+  -webkit-user-select: text;
+  border-block: 1px solid var(--line);
+  padding: 16px 0;
+  margin: 15px 0 7px;
+}
+.exchange {
+  padding: 9px 0 25px;
+}
+.exchange + .exchange {
+  padding-top: 28px;
+  border-top: 1px solid var(--line);
+}
+.exchange h2 {
+  font: 470 clamp(23px, 2.5vw, 37px)/1.26 var(--body);
+  letter-spacing: -0.025em;
+  overflow-wrap: anywhere;
+  white-space: pre-wrap;
+  user-select: text;
+  -webkit-user-select: text;
+}
+.reply-by {
+  color: var(--sub);
+  font-weight: 550;
+  font-size: 14px;
+  gap: 7px;
+  margin: 19px 0 10px;
+}
+.advice-text {
+  white-space: pre-wrap;
+  font-size: 16px;
+  max-width: 63ch;
+  margin: 0;
+}
+@media (max-width: 850px) {
+  .advice {
+    width: min(100%, 565px);
+    padding-bottom: 18px;
+  }
+  .shell:has(.advice-window:not([hidden]))::before {
+    background: linear-gradient(#090e2670, #090e26b0);
+  }
+  [data-theme="field"] .shell:has(.advice-window:not([hidden]))::before {
+    background: #fff4dfbb;
+  }
+  .advice > header {
+    min-height: 45px;
+    padding-block: 4px;
+  }
+  .advice-body {
+    margin-bottom: 10px;
+  }
+  .advice h1 {
+    font-size: clamp(32px, 8vw, 44px);
+  }
+  .local-notes,
+  .project-choice {
+    padding-block: 6px;
+  }
+}
+@media (max-width: 560px) {
+  .compose-tools button,
+  .choose-agent {
+    padding-inline: 6px;
+    gap: 4px;
+  }
+  .compose-tools
+    :is(.project-link, .preview-link, .choose-agent)
+    > svg:first-child {
+    display: none;
+  }
+  .compose-tools .project-link {
+    max-width: 30%;
+  }
+  .advice [role="alert"] {
+    max-height: 16vh;
+  }
+}

@@ -1,0 +1,242 @@
+# kinda clean. — Transparent Smart Care Rule Pack (v1)
+# Every rule is plain TOML. No opaque binary knowledge bases.
+# Paths starting with "~/" expand to the user's home directory.
+# Rules with `require_app_closed` are skipped whenever that process is running.
+
+version = 1
+
+# ── System Junk ──────────────────────────────────────────────────────────────
+
+[[rules]]
+id = "macos.user_caches"
+name = "User App Caches"
+category = "system_junk"
+safety = "safe"
+auto_select = true
+description = "Regenerable application caches in ~/Library/Caches"
+paths = ["~/Library/Caches/*"]
+exclude_globs = [
+  "*com.apple.*",
+  "*CloudKit*",
+  "*FamilyCircle*",
+  "*GeoServices*",
+  "*PassKit*",
+  "*Dia*",
+  "*Frontier*",
+  "*t3code*",
+  "*Obsidian*",
+]
+delete_mode = "trash"
+
+[[rules]]
+id = "macos.user_logs"
+name = "User Application Logs"
+category = "system_junk"
+safety = "safe"
+auto_select = true
+description = "Diagnostic and application log files in ~/Library/Logs"
+paths = ["~/Library/Logs/*"]
+exclude_globs = ["*DiagnosticReports*"]
+delete_mode = "trash"
+
+[[rules]]
+id = "macos.crash_reports"
+name = "Crash & Diagnostic Reports"
+category = "system_junk"
+safety = "safe"
+auto_select = true
+description = "Archived crash dumps in ~/Library/Logs/DiagnosticReports"
+paths = ["~/Library/Logs/DiagnosticReports/*"]
+delete_mode = "trash"
+
+[[rules]]
+id = "macos.app_updaters"
+name = "Stale App Updaters"
+category = "system_junk"
+safety = "safe"
+auto_select = true
+description = "Downloaded Sparkle and ShipIt installer bundles"
+paths = [
+  "~/Library/Caches/*/org.sparkle-project.Sparkle",
+  "~/Library/Caches/*ShipIt*",
+  "~/Library/Application Support/Caches/*-updater",
+]
+delete_mode = "trash"
+
+[[rules]]
+id = "macos.adobe_media_cache"
+name = "Adobe Media Cache"
+category = "system_junk"
+safety = "safe"
+auto_select = true
+require_app_closed = ["Adobe Premiere Pro", "After Effects", "Adobe Media Encoder"]
+description = "Rebuilt automatically when projects reopen"
+paths = [
+  "~/Library/Application Support/Adobe/Common/Media Cache Files/*",
+  "~/Library/Application Support/Adobe/Common/Media Cache/*",
+  "~/Library/Application Support/Adobe/Common/Peak Files/*",
+]
+delete_mode = "trash"
+
+# ── Developer & Xcode Junk ───────────────────────────────────────────────────
+
+[[rules]]
+id = "dev.xcode_derived_data"
+name = "Xcode DerivedData"
+category = "dev_junk"
+safety = "safe"
+auto_select = true
+require_app_closed = ["Xcode"]
+description = "Intermediate build products rebuilt on next build"
+paths = ["~/Library/Developer/Xcode/DerivedData/*"]
+delete_mode = "trash"
+
+[[rules]]
+id = "dev.xcode_device_support"
+name = "Old iOS / watchOS DeviceSupport"
+category = "dev_junk"
+safety = "review"
+auto_select = false
+require_app_closed = ["Xcode"]
+description = "Debug symbols for previously connected Apple devices"
+paths = [
+  "~/Library/Developer/Xcode/iOS DeviceSupport/*",
+  "~/Library/Developer/Xcode/watchOS DeviceSupport/*",
+  "~/Library/Developer/Xcode/tvOS DeviceSupport/*",
+]
+delete_mode = "trash"
+
+[[rules]]
+id = "dev.xcode_simulator_caches"
+name = "CoreSimulator Caches"
+category = "dev_junk"
+safety = "safe"
+auto_select = true
+require_app_closed = ["Simulator", "Xcode"]
+description = "Cached dyld and runtime artifacts for Apple simulators"
+paths = ["~/Library/Developer/CoreSimulator/Caches/*"]
+delete_mode = "trash"
+
+[[rules]]
+id = "dev.package_caches"
+name = "Package Manager Caches"
+category = "dev_junk"
+safety = "safe"
+auto_select = true
+description = "Download caches for npm, pnpm, bun, uv, pip, cargo, and Homebrew"
+paths = [
+  "~/.npm/_cacache",
+  "~/.cache/pip",
+  "~/.cache/uv",
+  "~/.bun/install/cache",
+  "~/Library/Caches/Homebrew/downloads",
+  "~/Library/Caches/pnpm",
+  "~/.cargo/registry/cache",
+]
+delete_mode = "trash"
+
+# ── Agent & AI Hygiene (kinda / Frontier / Claude / Codex / Hermes) ──────────
+
+[[rules]]
+id = "agent.claude_ephemeral"
+name = "Claude Telemetry & Snapshots"
+category = "agent_hygiene"
+safety = "safe"
+auto_select = true
+description = "Ephemeral Claude Code telemetry and shell snapshots"
+paths = [
+  "~/.claude/telemetry/*",
+  "~/.claude/shell-snapshots/*",
+  "~/.claude/debug/*",
+]
+delete_mode = "trash"
+
+[[rules]]
+id = "agent.claude_cowork_vm"
+name = "Claude Desktop Cowork VM Image"
+category = "agent_hygiene"
+safety = "review"
+auto_select = false
+require_app_closed = ["Claude"]
+description = "Uncompressed 10 GB rootfs.img; re-extracted automatically on next launch"
+paths = [
+  "~/Library/Application Support/Claude/vm_bundles/claudevm.bundle/rootfs.img",
+]
+delete_mode = "trash"
+
+[[rules]]
+id = "agent.codex_caches"
+name = "Codex Runtime & Tool Caches"
+category = "agent_hygiene"
+safety = "safe"
+auto_select = true
+require_app_closed = ["codex"]
+description = "Cached runtimes and app tool bundles; keeps ~/.codex config and history"
+paths = [
+  "~/.cache/codex-runtimes/*",
+  "~/.codex/cache/*",
+]
+delete_mode = "trash"
+
+[[rules]]
+id = "agent.frontier_t3_caches"
+name = "Frontier & T3 Caches / Logs"
+category = "agent_hygiene"
+safety = "safe"
+auto_select = true
+require_app_closed = ["Frontier", "T3 Code"]
+description = "Chromium GPU/code caches and rotated logs; preserves projects, threads, and auth"
+paths = [
+  "~/Library/Application Support/t3code-v2/Cache/*",
+  "~/Library/Application Support/t3code-v2/Code Cache/*",
+  "~/Library/Application Support/t3code-v2/GPUCache/*",
+  "~/Library/Application Support/t3code-v2/logs/*",
+  "~/Library/Application Support/Frontier/Cache/*",
+  "~/Library/Application Support/Frontier/Code Cache/*",
+  "~/Library/Application Support/Frontier/GPUCache/*",
+  "~/Library/Application Support/Frontier/logs/*",
+]
+delete_mode = "trash"
+
+[[rules]]
+id = "agent.browser_automation_caches"
+name = "Headless Browser & Agent Profile Caches"
+category = "agent_hygiene"
+safety = "safe"
+auto_select = true
+description = "Cached HTTP/GPU assets inside MCP Chrome, Antigravity, OpenCode, and HyperFrames profiles"
+paths = [
+  "~/.cache/chrome-devtools-mcp/chrome-profile/Default/Cache/*",
+  "~/.gemini/antigravity-browser-profile/Default/Cache/*",
+  "~/.local/share/opencode/log/*",
+  "~/.cache/hyperframes/*",
+]
+delete_mode = "trash"
+
+# ── Local Models (never auto-selected) ───────────────────────────────────────
+
+[[rules]]
+id = "ai.local_models"
+name = "Local AI Model Weights"
+category = "local_models"
+safety = "confirm"
+auto_select = false
+description = "Ollama, LM Studio, and HuggingFace model weights; requires explicit selection"
+paths = [
+  "~/.ollama/models/blobs/*",
+  "~/.cache/lm-studio/models/*",
+  "~/.cache/huggingface/hub/models--*",
+]
+delete_mode = "trash"
+
+# ── Trash Bins ───────────────────────────────────────────────────────────────
+
+[[rules]]
+id = "macos.user_trash"
+name = "User Trash"
+category = "trash_bins"
+safety = "review"
+auto_select = false
+description = "Files waiting in ~/.Trash"
+paths = ["~/.Trash/*"]
+delete_mode = "permanent"
